@@ -438,14 +438,20 @@ footer b{color:var(--muted);font-weight:700}
     }
   }
 
+  /* safety net: if the observer ever misses, reveal only what is actually on screen -
+     never pre-reveal sections the reader has not reached yet */
   setTimeout(function(){
+    var h2 = window.innerHeight || 800;
     for (var m = 0; m < els.length; m++){
-      if (!els[m].classList.contains('rv-in')){
-        els[m].classList.add('rv-now');
-        els[m].classList.add('rv-in');
+      var e = els[m];
+      if (e.classList.contains('rv-in')) continue;
+      var r2 = e.getBoundingClientRect();
+      if (r2.top < h2 && r2.bottom > 0){
+        e.classList.add('rv-now');
+        e.classList.add('rv-in');
       }
     }
-  }, 5000);
+  }, 4000);
 })();
 </script>
 </body>
