@@ -1,45 +1,36 @@
-# Autobees Complete — landing page
+# Autobees Complete - landing page
 
-Static landing page for the Autobees Complete Android app (لعبة «أتوبيس كومبليت»).
+Static landing page for the Autobees Complete Android app (لعبة «أتوبيس كومبليت»), served by GitHub Pages at
+https://youssefibrahimdev.github.io/
 
 ## Files
 
-- `index.html` — the whole page (HTML + CSS in one file, RTL Arabic, mobile-first responsive)
-- `assets/screens/home.png`, `room.png`, `history.png` — app screens used in the "شوف جواه إيه" section (mockups, sample data)
-- `assets/fonts/cairo-regular.ttf`, `cairo-bold.ttf`, `cairo-black.ttf` — Cairo font (weights 400/700/900)
-- `assets/favicon.svg` — cup mark
-- `.nojekyll` — tells GitHub Pages to serve files as-is
-- `Autobees-Complete-3.36.9.apk` — the Android build the download buttons serve (328 KB)
+- `index.html` - the whole page (HTML, CSS and a small progressive-enhancement script in one file; RTL Arabic)
+- `home.png`, `room.png`, `history.png` - app screens used in the "شوف جواه إيه" section (mockups, sample data)
+- `cairo-regular.ttf`, `cairo-bold.ttf`, `cairo-black.ttf` + `OFL.txt` - Cairo font (SIL OFL 1.1)
+- `favicon.svg` - cup mark
+- `.nojekyll` - tells GitHub Pages to serve files as-is
 
-No build step, no dependencies. Open `index.html` in a browser, or serve the folder:
+No build step and no dependencies. Open `index.html` in a browser, or serve the folder with
+`python3 -m http.server 8000`.
 
-    python3 -m http.server 8000
+## Download button and download counts
 
-## Download button
+Both download buttons point at the GitHub Release asset:
 
-Both CTA buttons point at:
+    https://github.com/youssefibrahimdev/youssefibrahimdev.github.io/releases/download/v3.36.9/Autobees-Complete-3.36.9.apk
 
-    Autobees-Complete-3.36.9.apk
+GitHub counts every download of that asset itself, so the number is the real number of file downloads, with no
+third-party analytics and no server of our own. The count is visible on the release page:
 
-The file sits in the repo root next to `index.html`, so the button is a relative link and the page has no
-dependency on any other host. To ship a new build, replace that file (keep the same name or update the two
-links in `index.html`), and update the version chip in the hero, the install step and the footer.
+    https://github.com/youssefibrahimdev/youssefibrahimdev.github.io/releases
 
-## Deploy to GitHub Pages
+To ship a new build: create a new release (tag like `v3.36.10`) with the new APK attached, then update the two
+button links in `index.html` and the version chip in the hero, the install step and the footer.
 
-1. Create a public repo (e.g. `autobees-complete`) and push the contents of this folder to `main`:
+## Interactions
 
-       git init && git add . && git commit -m "landing page"
-       git remote add origin https://github.com/<user>/autobees-complete.git
-       git push -u origin main
-
-2. Repo → Settings → Pages → Source: "Deploy from a branch" → Branch: `main`, folder `/ (root)` → Save.
-3. The page goes live at `https://<user>.github.io/autobees-complete/` within a minute or two.
-
-## Layout checks
-
-Rendered and inspected at:
-
-- 390 × 7397 (phone) — single column
-- 834 × 4837 (tablet) — 2-col steps/FAQ, 3-col cards and screens
-- 1100 (desktop) — same as tablet with wider gutters
+- Scroll reveals: `IntersectionObserver` adds `.rv-in` as sections enter the viewport. Without JavaScript (or with
+  `prefers-reduced-motion: reduce`) nothing is hidden - the content is always readable.
+- FAQ accordion: buttons with `aria-expanded`; panels stay open in the HTML, so with JavaScript off every answer
+  is readable. With JavaScript on, one panel opens at a time.
