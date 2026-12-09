@@ -192,6 +192,21 @@ footer b{color:var(--muted);font-weight:700}
   text-decoration:none;background:rgba(255,217,61,.06);transition:background .15s ease,border-color .15s ease}
 .cta-ghost:hover{background:rgba(255,217,61,.12);border-color:rgba(255,217,61,.8)}
 @media (min-width:760px){.cta-ghost{font-size:16px;padding:15px 26px}}
+
+/* suggestions box */
+.sugg-wrap{max-width:560px;margin:0 auto}
+.sugg{background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.11);border-radius:24px;padding:22px 18px 18px;text-align:right}
+.sugg .f{display:block;margin-bottom:14px}
+.sugg .f > span{display:block;font-size:13px;font-weight:700;color:#CFC3EC;margin-bottom:7px}
+.sugg input[type=text],.sugg textarea{width:100%;box-sizing:border-box;background:rgba(12,5,32,.55);border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#F4EEFF;font-family:inherit;font-size:15px;padding:13px 14px;outline:none;transition:border-color .18s,box-shadow .18s}
+.sugg input[type=text]::placeholder,.sugg textarea::placeholder{color:#7E73AC}
+.sugg input[type=text]:focus,.sugg textarea:focus{border-color:#FFD93D;box-shadow:0 0 0 3px rgba(255,217,61,.16)}
+.sugg textarea{resize:vertical;min-height:118px;line-height:1.65}
+.sugg .hp{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)!important;overflow:hidden!important;white-space:nowrap!important;border:0!important;padding:0!important;margin:0!important}
+.sugg button.cta{width:100%;margin-top:4px;border:0;cursor:pointer;font-family:inherit;font-size:16px}
+.sugg-note{margin-top:11px;font-size:12px;color:#9B8FCB;text-align:center}
+.sugg-thanks{display:none;margin:0 auto 18px;max-width:560px;background:rgba(255,217,61,.10);border:1px solid rgba(255,217,61,.42);border-radius:18px;padding:16px 18px;text-align:center;color:#FFE58A;font-weight:700}
+.sugg-thanks:target{display:block}
 </style>
 </head>
 <body>
@@ -356,6 +371,30 @@ footer b{color:var(--muted);font-weight:700}
       نزّل التطبيق
     </a>
     <div class="under">أندرويد ٧.٠+ · ٣٢١ كيلوبايت · إصدار ٣.٣٦.٩</div>
+  </section>
+
+  <section class="sec" id="suggest">
+    <div class="lab">اقتراحات</div>
+    <h2>عندك اقتراح للعبة؟</h2>
+    <p>اكتب اقتراحك أو الحاجة اللي نفسك تتضاف في اللعبة. الاسم اختياري، والاقتراح لازم يتكتب.</p>
+    <div class="sugg-wrap">
+      <div class="sugg-thanks" id="thanks">تم إرسال اقتراحك، شكرًا لك.</div>
+      <form class="sugg" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="c5cb2ab4-e8c2-4574-bfaf-33a3d42c96cd">
+        <input type="hidden" name="subject" value="اقتراح جديد للعبة أتوبيس كومبليت">
+        <input type="hidden" name="from_name" value="اقتراحات لعبة أتوبيس كومبليت">
+        <input type="hidden" name="redirect" value="https://youssefibrahimdev.github.io/#thanks">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+        <label class="f"><span>اسمك (اختياري)</span>
+          <input type="text" name="الاسم" maxlength="60" placeholder="اكتب اسمك">
+        </label>
+        <label class="f"><span>اقتراحك</span>
+          <textarea name="الاقتراح" rows="4" maxlength="2000" required placeholder="اكتب اقتراحك هنا..."></textarea>
+        </label>
+        <button class="cta" type="submit">ابعت الاقتراح</button>
+        <div class="sugg-note">الاقتراح بيوصل لصاحب اللعبة على طول.</div>
+      </form>
+    </div>
   </section>
 
 </main>
