@@ -502,5 +502,29 @@ footer b{color:var(--muted);font-weight:700}
   }, 4000);
 })();
 </script>
+<script id="autobees-download-page-metrics">
+(() => {
+  if (!window.crypto || typeof crypto.getRandomValues !== 'function') return;
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+  const randomId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, '0')).join('');
+  const countPage = () => {
+    const params = new URLSearchParams({event: randomId()});
+    try {
+      const key = 'autobees_download_visitor_v1';
+      let visitor = localStorage.getItem(key);
+      if (!/^[a-f0-9]{32}$/.test(visitor || '')) {
+        visitor = randomId();
+        localStorage.setItem(key, visitor);
+      }
+      params.set('visitor', visitor);
+    } catch (_) { /* Visits can still count without storage. */ }
+    fetch('https://youssef13.pythonanywhere.com/api/download-page/visit', {
+      method: 'POST', body: params, credentials: 'omit', keepalive: true, referrerPolicy: 'origin'
+    }).catch(() => {});
+  };
+  if (document.prerendering) document.addEventListener('prerenderingchange', countPage, {once: true});
+  else countPage();
+})();
+</script>
 </body>
 </html>
